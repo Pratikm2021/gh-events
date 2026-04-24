@@ -1,0 +1,22 @@
+name: Events Demo 1
+on: 
+  pull_request: # Trigger the workflow on pull request events
+    types:      # Specify the types of pull request events to trigger the workflow
+      - opened  # Trigger when a pull request is opened
+  workflow_dispatch:  # Allow manual triggering of the workflow from the GitHub Actions tab
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output event data
+        run: echo "${{ toJSON(github.event) }}"  # Output the event data to the console for debugging purposes
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install dependencies
+        run: npm ci
+      - name: Test code
+        run: npm run test
+      - name: Build code
+        run: npm run build
+      - name: Deploy project
+        run: echo "Deploying..."
